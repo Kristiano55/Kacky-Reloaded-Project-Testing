@@ -42,6 +42,7 @@ export function render() {
   $('#videosView').hidden = view !== 'videos';
   $('#grid').hidden = view !== 'maps';
   $('#latest').hidden = view !== 'maps';
+  $('#progress').hidden = view === 'stats' && !state.ed; // the main menu has its own Progress panel
   $('.tools').style.visibility = view === 'maps' ? '' : 'hidden';
   if (view === 'stats') { $('#empty').hidden = true; renderStats(); return; }
   if (view === 'videos') { $('#empty').hidden = true; renderVideos(); return; }
