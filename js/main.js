@@ -69,6 +69,7 @@ const actions = {
   latest: (el) => selectLatest(+el.dataset.id),
   edition: (el) => update({ ed: +el.dataset.ed, view: 'maps' }),
   copy: (el) => navigator.clipboard.writeText(el.dataset.text).then(() => flash(el)),
+  top: (el) => { state.top = el.dataset.cut === '*' ? null : el.dataset.cut; renderStats(); },
   close: () => $('#modal').close(),
   back: () => history.back(),
 };
