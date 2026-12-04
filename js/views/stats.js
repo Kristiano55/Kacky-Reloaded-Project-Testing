@@ -2,7 +2,7 @@
 import { fmt, fmtGap, score } from '../format.js';
 import { EDITIONS, CUTS, runnerBoard } from '../model.js';
 import { $, store, state, edColor } from '../store.js';
-import { playerLink } from '../html.js';
+import { playerLink, meter } from '../html.js';
 
 const RATINGS = ['Great', 'Good', 'Okay', 'Meh'];
 
@@ -10,7 +10,7 @@ function editionRow({ label, e, ms, total }) {
   const d = ms.filter((m) => m.best), p = ms.length ? d.length / ms.length : 0;
   const saved = d.reduce((s, m) => s + (m.gap ?? 0), 0);
   return `<tr class="${total ? 'tot' : ''}"><td><b style="color:${edColor(e)}">${label}</b></td><td class="mono">${d.length}/${ms.length}</td>
-    <td><div class="meter" style="--c:${edColor(e)}"><i style="width:${p * 100}%"></i></div></td><td class="mono">${(p * 100).toFixed(1)}%</td>
+    <td style="--c:${edColor(e)}">${meter(p, `${label} TAS progress`, { text: `${d.length} of ${ms.length} maps` })}</td><td class="mono">${(p * 100).toFixed(1)}%</td>
     <td class="mono">${fmt(d.reduce((s, m) => s + m.best.t, 0))}</td><td class="mono">${fmt(d.reduce((s, m) => s + (m.wr?.t ?? 0), 0))}</td>
     <td class="mono ${saved < 0 ? 'neg' : ''}">${saved ? fmtGap(saved) : '—'}</td>
     ${CUTS.map((k) => `<td class="mono">${d.filter((m) => m.cut === k).length}</td>`).join('')}</tr>`;
