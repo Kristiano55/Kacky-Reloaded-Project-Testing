@@ -1,4 +1,6 @@
-# Kacky Reloaded Project
+# Kacky Reloaded Project (test copy, archived)
+
+> This is the old test copy and is no longer updated. The live tracker is [Kacky-Reloaded-Project](https://github.com/Kristiano55/Kacky-Reloaded-Project) ([site](https://kristiano55.github.io/Kacky-Reloaded-Project/)).
 
 A live TAS tracker for **Kacky Reloaded** (Trackmania 2020): all 525 maps from KR1 (1/3) to KR7 (3/3).
 
