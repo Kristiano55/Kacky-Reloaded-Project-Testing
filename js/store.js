@@ -1,16 +1,20 @@
-// Shared app state for the browser. Views read from here; main.js fills it on load.
+// Loads the data snapshot and holds what every page reads.
+import { buildMaps, allVideos } from './model.js';
 
-export const TMTAS = 'https://tmtas.exchange';
-export const ED_COL = ['', 'var(--ed1)', 'var(--ed2)', 'var(--ed3)', 'var(--ed4)', 'var(--ed5)', 'var(--ed6)', 'var(--ed7)'];
-export const edColor = (e) => ED_COL[e] || 'var(--acc)';
+export const store = { maps: [], videos: [], dates: {}, byId: new Map(), updated: null };
+export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+export const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
-/** What the visitor is looking at; mirrored in the URL (?ed=&view=&f=&sort=&q=). */
-export const state = { ed: 0, q: '', filter: 'all', sort: 'id', view: 'maps' };
-
-/** Loaded data. `maps` comes from model.buildMaps(). */
-export const store = { maps: [], videos: [], dates: {}, updated: null };
-
-export const $ = (s) => document.querySelector(s);
-export const mapById = (id) => store.maps.find((m) => m.id === id);
-export const SITE = location.origin + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
-export const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export async function load() {
+  const r = await fetch('data/site.json');
+  if (!r.ok) throw new Error(`site.json: ${r.status}`);
+  const d = await r.json();
+  store.maps = buildMaps(d);
+  store.byId = new Map(store.maps.map((m) => [m.id, m]));
+  store.videos = allVideos(store.maps, d.videos);
+  store.dates = d.dates ?? {};
+  store.updated = d.updated?.at ?? null;
+}
+export const thumb = (m) => `thumbs/${m.id}.webp`;
+/** Upload time of the map's best TAS (unix seconds, 0 = unknown). */
+export const tasDate = (m) => (m.best ? store.dates[m.best.id] ?? 0 : 0);
