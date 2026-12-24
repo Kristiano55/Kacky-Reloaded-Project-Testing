@@ -11,5 +11,5 @@ const [maps, wr, tas, classify, videos, dates, updated] = await Promise.all(['ma
 await writeFile('data/site.json', JSON.stringify(siteData({ maps, wr, tas, classify, videos, dates, updated }, (id) => existsSync(`${src}/thumbs/${id}.webp`))));
 await cp(`${src}/data/inputs`, 'data/inputs', { recursive: true });
 await cp(`${src}/thumbs`, 'thumbs', { recursive: true });
-for (const f of ['model', 'format', 'embed']) await cp(`${src}/js/${f}.js`, `js/${f}.js`);
+for (const f of ['model', 'format', 'embed']) await cp(`${src}/js/${f}.js`, `app/${f}.js`);
 console.log(`synced ${maps.length} maps`);

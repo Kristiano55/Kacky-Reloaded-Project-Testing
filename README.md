@@ -4,6 +4,6 @@ A trial of a new look for the [Kacky Reloaded TAS tracker](https://kacky.pages.d
 
 - Plain HTML, CSS and JS, no build step. Every push to `main` deploys to GitHub Pages.
 - The data is a snapshot. Refresh it with `node scripts/sync.mjs <path to the main repo>`.
-- `js/wall.js` is the map wall and its date slider, `js/race.js` the human against TAS replay, `js/pages.js` has one function per page.
+- `app/wall.js` is the map wall and its date slider, `app/race.js` the human against TAS replay, `app/pages.js` has one function per page.
 
 The old test copy of the tracker is in this repo's history, before the prototype commit.
