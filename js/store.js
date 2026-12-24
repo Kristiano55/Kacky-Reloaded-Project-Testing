@@ -16,5 +16,8 @@ export async function load() {
   store.updated = d.updated?.at ?? null;
 }
 export const thumb = (m) => `thumbs/${m.id}.webp`;
+export const picture = (m) => `og/${m.id}.jpg`;
 /** Upload time of the map's best TAS (unix seconds, 0 = unknown). */
 export const tasDate = (m) => (m.best ? store.dates[m.best.id] ?? 0 : 0);
+/** When the map got its first TAS (unix seconds). */
+export const firstTas = (m) => Math.min(...m.runs.map((r) => store.dates[r.id] ?? 0));

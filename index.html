@@ -7,49 +7,26 @@
 <title>Kacky Reloaded TAS (redesign prototype)</title>
 <meta name="description" content="Design prototype for the Kacky Reloaded TAS tracker.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#dfe4da">
-<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101a3a">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-sc-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="data/site.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="assets/icon.svg">
 </head>
 <body>
 <a class="skip" href="#main" data-skip>Skip to content</a>
-<header class="top">
-  <a class="mark" href="#/" aria-label="Kacky Reloaded, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h5v8l7-8h6l-8 9 8 11h-6l-5-7-2 2v5H8z" fill="currentColor"/></svg></a>
-  <div class="top-r">
-    <a class="pill" href="#/maps">All maps</a>
-    <button class="pill lime" id="openMenu" aria-haspopup="dialog">Menu</button>
-  </div>
-</header>
-
-<main id="main" tabindex="-1"><p class="loading">Loading maps…</p></main>
-
-<footer class="foot">
-  <i class="contours" aria-hidden="true"></i>
-  <p class="foot-big">One more try.</p>
-  <div class="foot-cols">
-    <nav aria-label="Footer"><a href="#/maps">Maps</a><a href="#/runners">Runners</a><a href="#/videos">Videos</a></nav>
-    <nav aria-label="Community"><a href="https://discord.gg/VQ8gWQsDye" target="_blank" rel="noopener">Discord</a><a href="https://tmtas.exchange/upload" target="_blank" rel="noopener">Upload a TAS</a><a href="https://kacky.pages.dev" target="_blank" rel="noopener">Current site</a></nav>
-    <p>World records from <a href="https://trackmania.io/#/clubs/3074" target="_blank" rel="noopener">Trackmania.io</a>, TAS runs from <a href="https://tmtas.exchange" target="_blank" rel="noopener">TMTAS Exchange</a>.<br><span id="snap"></span></p>
-  </div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7-1 1v6H9z" fill="currentColor"/></svg>Kacky Reloaded</a>
+  <nav aria-label="Main"><a href="#/maps" data-nav="maps">Maps</a><a href="#/runners" data-nav="runners">Runners</a><a href="#/videos" data-nav="videos">Videos</a></nav>
+  <form id="find" role="search"><input type="search" name="q" aria-label="Search maps" placeholder="Map number, author or runner" autocomplete="off"></form>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"><p>Loading maps…</p></main>
+<footer class="wrap foot">
+  <p>World records from <a href="https://trackmania.io/#/clubs/3074" target="_blank" rel="noopener">Trackmania.io</a>, TAS runs from <a href="https://tmtas.exchange" target="_blank" rel="noopener">TMTAS Exchange</a>. <span id="snap"></span></p>
+  <p><a href="https://discord.gg/VQ8gWQsDye" target="_blank" rel="noopener">Discord</a><a href="https://tmtas.exchange/upload" target="_blank" rel="noopener">Upload a TAS</a><a href="https://kacky.pages.dev" target="_blank" rel="noopener">Current site</a></p>
 </footer>
-
-<dialog id="menu" aria-label="Menu">
-  <div class="menu-in">
-    <button class="pill" id="closeMenu">Close</button>
-    <nav aria-label="Main">
-      <a href="#/" data-img="146">Home</a>
-      <a href="#/maps" data-img="21">Maps</a>
-      <a href="#/runners" data-img="256">Runners</a>
-      <a href="#/videos" data-img="391">Videos</a>
-      <a href="https://discord.gg/VQ8gWQsDye" target="_blank" rel="noopener" data-img="331">Discord</a>
-    </nav>
-    <div class="menu-img" aria-hidden="true"></div>
-  </div>
-</dialog>
-<div id="wipe" aria-hidden="true"></div>
-<script src="js/main.js" type="module"></script>
+<script src="js/main.js?v=2" type="module"></script>
 </body>
 </html>
