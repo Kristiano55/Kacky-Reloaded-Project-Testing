@@ -1,6 +1,6 @@
 # Kacky Reloaded test page
 
-A built test copy of the [live site](https://kacky.pages.dev) with changes that are not live yet. Now testing: the TAS timeline (source commit de6da4a, branch `claude/project-thread-qthbvy` of [Kacky-Reloaded-Project](https://github.com/Kristiano55/Kacky-Reloaded-Project)).
+A built test copy of the [live site](https://kacky.pages.dev) with changes that are not live yet. Now testing: the faster version (source commit 5476137, branch `claude/project-thread-cfp6tv` of [Kacky-Reloaded-Project](https://github.com/Kristiano55/Kacky-Reloaded-Project)).
 
 - Every push to `main` deploys to GitHub Pages. The data is a snapshot.
 - Map downloads need Cloudflare, so they do not work here.
