@@ -2,31 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src https:; frame-src https://www.youtube-nocookie.com https://clips.twitch.tv https://player.twitch.tv https://medal.tv https://streamable.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Kacky Reloaded TAS (redesign prototype)</title>
-<meta name="description" content="Design prototype for the Kacky Reloaded TAS tracker.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0e16">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- What the page may load. Outside data (names, video links) is escaped already; this is the second line of defence.
+     A new video host or image source must be added here (tests/site.test.js checks the embed hosts). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://core.trackmania.nadeo.live https://i.ytimg.com; font-src 'self'; connect-src 'self' https://tmtas.exchange; media-src https:; frame-src https://www.youtube-nocookie.com https://clips.twitch.tv https://player.twitch.tv https://medal.tv https://streamable.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Kacky Reloaded · TAS Project</title>
+<meta name="description" content="Every Kacky Reloaded map (KR1–KR7): live world records from Trackmania.io against the best TAS runs from TMTAS Exchange.">
+<link rel="preload" href="fonts/chakra-petch-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/site.json?v=6fa2607e62" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.min.css?v=c135d2b9db">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080c'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7-1 1v6H9z' fill='%23c6ff3d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://kristiano55.github.io/Kacky-Reloaded-Project-Testing/">
+<link rel="dns-prefetch" href="https://i.ytimg.com">
+<meta name="theme-color" content="#07080c">
 <meta name="color-scheme" content="dark">
-<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/barlow-sc-800i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="data/site.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="icon" href="assets/icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kacky Reloaded · TAS Project">
+<meta property="og:title" content="Kacky Reloaded · TAS Project">
+<meta property="og:description" content="Every Kacky Reloaded map (KR1–KR7): live world records from Trackmania.io against the best TAS runs from TMTAS Exchange.">
+<meta property="og:url" content="https://kristiano55.github.io/Kacky-Reloaded-Project-Testing/">
+<meta property="og:image" content="https://kristiano55.github.io/Kacky-Reloaded-Project-Testing/icons/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kacky Reloaded TAS Project: map strips from KR1 to KR7">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kristiano55.github.io/Kacky-Reloaded-Project-Testing/icons/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kacky Reloaded · TAS Project","url":"https://kristiano55.github.io/Kacky-Reloaded-Project-Testing/","description":"Every Kacky Reloaded map (KR1–KR7): live world records from Trackmania.io against the best TAS runs from TMTAS Exchange.","about":{"@type":"VideoGame","name":"Trackmania"}}</script>
 </head>
 <body>
-<a class="skip" href="#main" data-skip>Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7-1 1v6H9z" fill="currentColor"/></svg>Kacky Reloaded</a>
-  <nav aria-label="Main"><a href="#/maps" data-nav="maps">Maps</a><a href="#/runners" data-nav="runners">Runners</a><a href="#/videos" data-nav="videos">Videos</a></nav>
-  <form id="find" role="search"><input type="search" name="q" aria-label="Search maps" placeholder="Map number, author or runner" autocomplete="off"></form>
-</div></header>
-<main id="main" class="wrap" tabindex="-1"><p>Loading maps…</p></main>
+<a class="skip" href="#main">Skip to maps</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Trackmania 2020 · Tool-assisted</div>
+    <h1>KACKY<span class="slash">/</span><em>RELOADED</em></h1>
+    <p class="sub"><span id="mapCount">525</span> maps, KR1 through KR7. The best human world records against the best TAS runs.</p>
+    <div class="stats" id="stats"><div class="stat acc"><b>—</b><span>Maps TAS’d</span></div><div class="stat"><b>—</b><span>Completion</span></div><div class="stat"><b>—</b><span>TAS beats WR</span></div><div class="stat"><b>—</b><span>Time saved vs WR</span></div></div><!-- placeholders until the data loads: no layout shift -->
+    <a class="discord" href="https://discord.gg/VQ8gWQsDye" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 -.2 13.6.2 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.7ZM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+      Join the Discord
+    </a>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Maps filters">
+  <div class="wrap bar-in">
+    <div class="eds" id="eds" role="group" aria-label="Edition"><button class="chip" data-ed="0" style="--c:var(--acc)">All</button><button class="chip" data-ed="1" style="--c:var(--ed1)">KR1</button><button class="chip" data-ed="2" style="--c:var(--ed2)">KR2</button><button class="chip" data-ed="3" style="--c:var(--ed3)">KR3</button><button class="chip" data-ed="4" style="--c:var(--ed4)">KR4</button><button class="chip" data-ed="5" style="--c:var(--ed5)">KR5</button><button class="chip" data-ed="6" style="--c:var(--ed6)">KR6</button><button class="chip" data-ed="7" style="--c:var(--ed7)">KR7</button></div>
+    <div class="parts" id="views" role="group" aria-label="View"><button class="chip on" data-view="maps">Maps</button><button class="chip" data-view="stats">Stats</button><button class="chip" data-view="videos">Videos</button></div>
+    <div class="tools">
+      <input id="q" type="search" aria-label="Search maps" placeholder="Search map, author or runner" aria-keyshortcuts="/" title="Press / to search" autocomplete="off">
+      <select id="filter" aria-label="Filter maps">
+        <option value="all">All maps</option>
+        <option value="tas">Has TAS</option>
+        <option value="none">No TAS yet</option>
+        <option value="Normal cut">Normal cuts</option>
+        <option value="Uber">Ubers</option>
+        <option value="Noseboost">Noseboosts</option>
+      </select>
+      <select id="sort" aria-label="Sort maps">
+        <option value="id">Map #</option>
+        <option value="gap">Biggest TAS gain</option>
+        <option value="wr">WR time</option>
+        <option value="recent">Recent WR</option>
+        <option value="newtas">Newest TAS</option>
+        <option value="oldtas">Oldest TAS</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+  <section class="latest" id="latest"></section>
+  <section class="tl" id="timeline" aria-label="TAS timeline"></section>
+  <div class="progress" id="progress"></div>
+  <div class="gh" id="gridHead"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" role="status">Loading maps…</p>
+  <section id="statsView" hidden></section>
+  <section id="videosView" hidden></section>
+</main>
+
+<dialog id="modal" aria-labelledby="page-title">
+  <div class="m-in" id="m-body"></div>
+</dialog>
+
 <footer class="wrap foot">
-  <p>World records from <a href="https://trackmania.io/#/clubs/3074" target="_blank" rel="noopener">Trackmania.io</a>, TAS runs from <a href="https://tmtas.exchange" target="_blank" rel="noopener">TMTAS Exchange</a>. <span id="snap"></span></p>
-  <p><a href="https://discord.gg/VQ8gWQsDye" target="_blank" rel="noopener">Discord</a><a href="https://tmtas.exchange/upload" target="_blank" rel="noopener">Upload a TAS</a><a href="https://kacky.pages.dev" target="_blank" rel="noopener">Current site</a></p>
+  <span>WRs: <a href="https://trackmania.io/#/clubs/3074" target="_blank" rel="noopener">Trackmania.io</a> · TAS: <a href="https://tmtas.exchange" target="_blank" rel="noopener">TMTAS Exchange</a></span>
+  <span><a href="https://discord.gg/VQ8gWQsDye" target="_blank" rel="noopener">Discord</a> · <span id="updated"></span></span>
 </footer>
-<script src="app/main.js" type="module"></script>
+
+<script src="js/app.min.js?v=998f106f92" type="module"></script>
 </body>
 </html>

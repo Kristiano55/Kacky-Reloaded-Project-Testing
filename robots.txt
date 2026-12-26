@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kristiano55.github.io/Kacky-Reloaded-Project-Testing/sitemap.xml
