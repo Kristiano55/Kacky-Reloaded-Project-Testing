@@ -4,7 +4,7 @@
 //   untouched:                                    data/version.json (polled by js/live.js), everything else (TMTAS Exchange, data/inputs, m/ p/ pages, ...)
 // scripts/cache_bust.mjs stamps VERSION with a hash of the app's code, so only a code change starts a fresh cache.
 // Fonts and thumbnails live in their own cache that outlives code changes (their URLs never change meaning).
-const VERSION = '5f39098b25';
+const VERSION = '95969cec76';
 const CACHE = `kacky-${VERSION}`;
 const STATIC = 'kacky-static-1';
 const TIMEOUT = 3000;
